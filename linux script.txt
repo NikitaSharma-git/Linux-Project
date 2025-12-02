@@ -1,0 +1,63 @@
+#!/bin/bash
+
+runs=0
+wickets=0
+overs=0
+
+while true
+do
+echo ""
+echo "==== Cricket Score Menu ===="
+echo "1. Print Match Statistics"
+echo "2. Print Runs Scored"
+echo "3. Update Score"
+echo "4. Show Result"
+echo "5. Exit"
+echo "============================="
+read -p "Enter your choice: " ch
+
+case $ch in
+
+1)
+echo "---- Match Statistics ----"
+echo "Runs    : $runs"
+echo "Wickets : $wickets"
+echo "Overs   : $overs"
+;;
+
+2)
+echo "Current Score : $runs/$wickets in $overs overs"
+;;
+
+3)
+read -p "Add runs: " r
+read -p "Add wickets: " w
+read -p "Add overs: " o
+
+runs=$((runs + r))
+wickets=$((wickets + w))
+overs=$((overs + o))
+
+echo "Score updated successfully!"
+;;
+
+4)
+echo "---- Match Result ----"
+if [ $runs -ge 150 ]; then
+    echo "Batting side likely to win!"
+else
+    echo "Bowling side in a strong position!"
+fi
+;;
+
+5)
+echo "Exiting... Thank you!"
+exit
+;;
+
+*)
+echo "Invalid choice! Please enter 1 - 5."
+;;
+
+esac
+done
